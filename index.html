@@ -46,6 +46,13 @@
     .visit{background:var(--ink);color:var(--cream);padding:76px 0}.visit-grid{display:flex;justify-content:space-between;align-items:center;gap:30px}
     .visit h2{max-width:560px}.visit p{color:#b9aca0;font-size:13px;line-height:1.8;margin:16px 0 0}.visit .btn{background:#e9d8c4;color:var(--ink)}
     footer{padding:28px 0;background:#120f0c;color:#b9aca0;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{color:var(--cream);letter-spacing:.18em;font-weight:700}
+
+    .header-actions{display:flex;align-items:center;gap:12px}.cart-trigger{border:1px solid var(--line);background:transparent;padding:11px 14px;font:600 11px "DM Sans";cursor:pointer;color:var(--ink)}.cart-trigger span{display:inline-grid;place-items:center;background:var(--coffee);color:white;border-radius:50%;width:20px;height:20px;margin-left:5px}
+    .menu-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}.search-box{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);padding:0 14px;min-width:240px;height:44px}.search-box span{font-size:22px;color:var(--muted)}.search-box input{border:0;outline:0;background:transparent;font:13px "DM Sans";width:100%;color:var(--ink)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:10px 14px;font:600 11px "DM Sans";cursor:pointer;color:var(--muted)}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+    .menu-card{padding:0;overflow:hidden}.menu-card img{transition:transform .5s}.menu-card:hover img{transform:scale(1.04)}.menu-info{padding:17px}.menu-title h3{font-size:19px}.menu-info p{min-height:40px}.menu-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.add-btn{border:0;background:var(--ink);color:white;padding:10px 13px;font:600 11px "DM Sans";cursor:pointer}.add-btn:hover{background:var(--coffee)}.empty-state{grid-column:1/-1;padding:45px 15px;text-align:center;color:var(--muted);background:var(--paper);font-size:13px}
+    .cart-overlay{position:fixed;inset:0;background:#100c09a8;z-index:20;opacity:0;visibility:hidden;transition:.25s}.cart-overlay.open{opacity:1;visibility:visible}.cart-panel{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);padding:26px;display:flex;flex-direction:column;transform:translateX(100%);transition:.3s}.cart-overlay.open .cart-panel{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h2{font-size:28px;margin:0}.close-cart{border:0;background:transparent;font-size:26px;cursor:pointer}.cart-items{overflow:auto;flex:1;padding:12px 0}.cart-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-row strong{font:600 15px "Playfair Display"}.cart-row small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:10px}.qty button{width:27px;height:27px;border:1px solid var(--line);background:white;cursor:pointer}.cart-footer{border-top:1px solid var(--line);padding-top:18px}.total-line{display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px}.checkout{width:100%;border:0;background:var(--coffee);color:white;padding:15px;font:700 12px "DM Sans";letter-spacing:.08em;cursor:pointer}.checkout:disabled{opacity:.4;cursor:not-allowed}.cart-empty{text-align:center;color:var(--muted);padding:45px 0;font-size:13px}
+    @media(max-width:760px){.header-actions{gap:6px}.cart-trigger{padding:9px 8px;font-size:10px}.menu-tools{display:block}.search-box{margin-bottom:12px}.filters{gap:6px}.filter{padding:9px 11px}.menu-card{min-width:0}.menu-info{padding:13px}.menu-info p{min-height:0}.menu-bottom{align-items:center}.add-btn{padding:9px}.cart-panel{padding:20px}}
+
     @media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.topbar{height:66px}nav{display:none}.nav-cta{padding:11px 13px;font-size:10px}.hero{grid-template-columns:1fr;gap:32px;padding:55px 0 62px}.hero-image{height:390px}.stamp{right:10px;width:92px;height:92px;font-size:13px}section{padding:68px 0}.section-head{display:block}.section-desc{margin-top:16px}.menu-grid{grid-template-columns:1fr 1fr;gap:12px}.menu-card img{height:165px}.menu-info{padding:14px 5px 8px}.menu-title{display:block}.menu-title h3{font-size:18px}.price{display:block;margin-bottom:8px}.story-grid{grid-template-columns:1fr;gap:32px}.story-photo{height:340px}.stats{gap:28px}.gallery-grid{height:230px;gap:8px}.visit-grid{display:block}.visit .btn{margin-top:25px}.footer-row{display:block;line-height:2.2}}
     @media(max-width:390px){.menu-grid{grid-template-columns:1fr}.menu-card img{height:220px}.gallery-grid{height:180px}}
   </style>
@@ -54,7 +61,7 @@
   <header class="wrap topbar">
     <a class="brand" href="#">KOPI<span>RUANG</span>.</a>
     <nav aria-label="Navigasi utama"><a href="#menu">Menu</a><a href="#cerita">Cerita Kami</a><a href="#suasana">Suasana</a><a href="#lokasi">Lokasi</a></nav>
-    <a class="nav-cta" href="https://wa.me/6281234567890?text=Halo%20Kopi%20Ruang%2C%20saya%20ingin%20bertanya." target="_blank" rel="noreferrer">HUBUNGI KAMI ↗</a>
+    <div class="header-actions"><button class="cart-trigger" id="openCart" type="button">Keranjang <span id="cartCount">0</span></button><a class="nav-cta" href="#lokasi">KUNJUNGI KAMI ↗</a></div>
   </header>
   <main>
     <section class="wrap hero">
@@ -72,14 +79,7 @@
     <div class="ticker">GOOD COFFEE · GOOD PEOPLE · GOOD MOMENTS · REPEAT</div>
     <section class="wrap" id="menu">
       <div class="section-head"><div><div class="eyebrow">Pilihan favorit</div><h2>Menu pilihan kami.</h2></div><p class="section-desc">Diracik dari bahan pilihan, disajikan untuk menemani setiap suasana.</p></div>
-      <div class="menu-grid">
-        <article class="menu-card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85" alt="Es kopi susu"><div class="menu-info"><div class="menu-title"><h3>Es Kopi Ruang</h3><span class="price">Rp 22K</span></div><p>Espresso, susu segar, dan gula aren dengan rasa seimbang.</p></div></article>
-        <article class="menu-card"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85" alt="Cappuccino"><div class="menu-info"><div class="menu-title"><h3>Cappuccino</h3><span class="price">Rp 24K</span></div><p>Perpaduan espresso dan foam susu yang lembut.</p></div></article>
-        <article class="menu-card"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85" alt="Matcha latte"><div class="menu-info"><div class="menu-title"><h3>Matcha Latte</h3><span class="price">Rp 25K</span></div><p>Matcha pilihan dengan susu creamy dan aroma khas.</p></div></article>
-        <article class="menu-card"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85" alt="Chocolate drink"><div class="menu-info"><div class="menu-title"><h3>Dark Chocolate</h3><span class="price">Rp 23K</span></div><p>Cokelat pekat untuk teman hari yang lebih tenang.</p></div></article>
-        <article class="menu-card"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85" alt="Pastry"><div class="menu-info"><div class="menu-title"><h3>Butter Croissant</h3><span class="price">Rp 18K</span></div><p>Pastry renyah berlapis, cocok dipasangkan dengan kopi.</p></div></article>
-        <article class="menu-card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85" alt="Kopi hitam"><div class="menu-info"><div class="menu-title"><h3>Manual Brew</h3><span class="price">Rp 20K</span></div><p>Seduhan manual dengan karakter biji kopi pilihan.</p></div></article>
-      </div>
+      <div class="menu-tools"><label class="search-box"><span>⌕</span><input id="menuSearch" type="search" placeholder="Cari kopi favoritmu..." aria-label="Cari menu"></label><div class="filters" id="menuFilters"><button class="filter active" data-category="Semua">Semua</button><button class="filter" data-category="Coffee">Coffee</button><button class="filter" data-category="Non-Coffee">Non-Coffee</button><button class="filter" data-category="Food">Food</button></div></div><div class="menu-grid" id="menuGrid" aria-live="polite"></div>
     </section>
     <section class="story" id="cerita"><div class="wrap story-grid">
       <div class="story-photo"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Barista menyiapkan kopi"></div>
@@ -94,6 +94,50 @@
     </section>
     <section class="visit" id="lokasi"><div class="wrap visit-grid"><div><div class="eyebrow">Sampai jumpa</div><h2>Sudah waktunya rehat sejenak.</h2><p>Alamat: Tambahkan alamat coffee shop di sini<br>Jam buka: Setiap hari, 09.00–22.00 WIB</p></div><a class="btn" href="https://wa.me/6281234567890?text=Halo%20Kopi%20Ruang%2C%20saya%20ingin%20memesan." target="_blank" rel="noreferrer">PESAN VIA WHATSAPP ↗</a></div></section>
   </main>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"><aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-head"><h2 id="cartTitle">Keranjangmu</h2><button class="close-cart" id="closeCart" aria-label="Tutup keranjang">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="total-line"><span>Total</span><span id="cartTotal">Rp 0</span></div><button class="checkout" id="checkout" disabled>LANJUT PESAN VIA WHATSAPP ↗</button></div></aside></div>
+  <script>
+    const WHATSAPP_NUMBER = "6281234567890"; // Ganti dengan nomor WhatsApp coffee shop.
+    const menuItems = [
+      {id:1,name:"Es Kopi Ruang",category:"Coffee",price:22000,desc:"Espresso, susu segar, dan gula aren dengan rasa seimbang.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"},
+      {id:2,name:"Cappuccino",category:"Coffee",price:24000,desc:"Perpaduan espresso dan foam susu yang lembut.",image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85"},
+      {id:3,name:"Matcha Latte",category:"Non-Coffee",price:25000,desc:"Matcha pilihan dengan susu creamy dan aroma khas.",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85"},
+      {id:4,name:"Dark Chocolate",category:"Non-Coffee",price:23000,desc:"Cokelat pekat untuk teman hari yang lebih tenang.",image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85"},
+      {id:5,name:"Butter Croissant",category:"Food",price:18000,desc:"Pastry renyah berlapis, cocok dipasangkan dengan kopi.",image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85"},
+      {id:6,name:"Manual Brew",category:"Coffee",price:20000,desc:"Seduhan manual dengan karakter biji kopi pilihan.",image:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85"}
+    ];
+    const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+    let activeCategory = "Semua";
+    let cart = JSON.parse(localStorage.getItem("kopiRuangCart") || "[]");
+    const grid = document.getElementById("menuGrid");
+    const search = document.getElementById("menuSearch");
+    function renderMenu(){
+      const q = search.value.trim().toLowerCase();
+      const filtered = menuItems.filter(item => (activeCategory==="Semua" || item.category===activeCategory) && (item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)));
+      grid.innerHTML = filtered.length ? filtered.map(item => `
+        <article class="menu-card"><img src="${item.image}" alt="${item.name}" loading="lazy"><div class="menu-info"><div class="menu-title"><h3>${item.name}</h3><span class="price">${rupiah(item.price)}</span></div><p>${item.desc}</p><div class="menu-bottom"><small>${item.category}</small><button class="add-btn" data-add="${item.id}">+ Tambah</button></div></div></article>`).join("") : '<div class="empty-state">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+    }
+    function saveCart(){localStorage.setItem("kopiRuangCart",JSON.stringify(cart));renderCart()}
+    function addToCart(id){const found=cart.find(x=>x.id===id);found?found.qty++:cart.push({id,qty:1});saveCart()}
+    function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
+    function renderCart(){
+      const count=cart.reduce((n,x)=>n+x.qty,0),total=cart.reduce((n,x)=>n+x.qty*menuItems.find(m=>m.id===x.id).price,0);
+      document.getElementById("cartCount").textContent=count;document.getElementById("cartTotal").textContent=rupiah(total);
+      document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{const m=menuItems.find(a=>a.id===x.id);return `<div class="cart-row"><div><strong>${m.name}</strong><small>${rupiah(m.price)} · ${rupiah(m.price*x.qty)}</small></div><div class="qty"><button data-qty="${m.id}" data-delta="-1" aria-label="Kurangi">−</button><span>${x.qty}</span><button data-qty="${m.id}" data-delta="1" aria-label="Tambah">+</button></div></div>`}).join(""):'<div class="cart-empty">Keranjang masih kosong.<br>Yuk pilih menu favoritmu.</div>';
+      document.getElementById("checkout").disabled=!cart.length;
+    }
+    function toggleCart(open){const overlay=document.getElementById("cartOverlay");overlay.classList.toggle("open",open);overlay.setAttribute("aria-hidden",String(!open));document.body.style.overflow=open?"hidden":""}
+    document.getElementById("menuFilters").addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;activeCategory=btn.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn));renderMenu()});
+    search.addEventListener("input",renderMenu);
+    grid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn)addToCart(Number(btn.dataset.add))});
+    document.getElementById("cartItems").addEventListener("click",e=>{const btn=e.target.closest("[data-qty]");if(btn)changeQty(Number(btn.dataset.qty),Number(btn.dataset.delta))});
+    document.getElementById("openCart").addEventListener("click",()=>toggleCart(true));
+    document.getElementById("closeCart").addEventListener("click",()=>toggleCart(false));
+    document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")toggleCart(false)});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleCart(false)});
+    document.getElementById("checkout").addEventListener("click",()=>{if(!cart.length)return;const lines=cart.map(x=>{const m=menuItems.find(a=>a.id===x.id);return `- ${m.name} x${x.qty}: ${rupiah(m.price*x.qty)}`});const total=cart.reduce((n,x)=>n+x.qty*menuItems.find(m=>m.id===x.id).price,0);const msg="Halo Kopi Ruang, saya ingin memesan:%0A"+encodeURIComponent(lines.join("\n"))+"%0A%0ATotal: "+encodeURIComponent(rupiah(total));window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+msg,"_blank","noopener")});
+    renderMenu();renderCart();
+  </script>
   <footer><div class="wrap footer-row"><div class="footer-brand">KOPI RUANG.</div><div>© 2026 Kopi Ruang. Dibuat untuk menikmati jeda.</div><div>Instagram · WhatsApp</div></div></footer>
 </body>
 </html>
